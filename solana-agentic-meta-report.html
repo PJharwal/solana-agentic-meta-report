@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Agentic Token Meta: Deep Research & Gap Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #121829;
+            --bg-card: #1a1f35;
+            --bg-card-hover: #222842;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #7b61ff;
+            --accent-gold: #ffd700;
+            --accent-silver: #c0c0c0;
+            --accent-bronze: #cd7f32;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff4444;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #0d1420 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(123, 97, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(18, 24, 41, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .key-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 2rem;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 2px;
+        }
+
+        .search-filter {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-filter:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+            background: var(--bg-card-hover);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-saturated { background: #ff4444; color: white; }
+        .badge-oversaturated { background: #cc0000; color: white; }
+        .badge-done { background: #555; color: white; }
+        .badge-converted { background: #00ff88; color: #000; }
+        .badge-partial { background: #ffaa00; color: #000; }
+        .badge-early { background: #00d4ff; color: #000; }
+        .badge-emerging { background: #7b61ff; color: white; }
+
+        .category-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .category-card.expanded .category-details {
+            max-height: 500px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 97, 255, 0.2));
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(123, 97, 255, 0.3));
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .matrix-table td.yes { background: rgba(0, 255, 136, 0.2); color: var(--success); font-weight: 600; }
+        .matrix-table td.no { background: rgba(255, 68, 68, 0.2); color: var(--danger); font-weight: 600; }
+        .matrix-table td.partial { background: rgba(255, 170, 0, 0.2); color: var(--warning); font-weight: 600; }
+        .matrix-table td.very-high { background: rgba(0, 255, 136, 0.3); color: #00ff88; font-weight: 700; }
+        .matrix-table td.high { background: rgba(0, 255, 136, 0.2); color: #00ff88; font-weight: 600; }
+        .matrix-table td.medium-high { background: rgba(170, 255, 100, 0.2); color: #aaff64; }
+        .matrix-table td.medium { background: rgba(255, 170, 0, 0.2); color: var(--warning); }
+        .matrix-table td.low { background: rgba(136, 136, 136, 0.2); color: #888; }
+        .matrix-table td.very-low { background: rgba(68, 68, 68, 0.2); color: #666; }
+
+        .tier-header {
+            background: var(--bg-secondary);
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tier-header.tier-early { color: var(--warning); }
+        .tier-header.tier-s { color: var(--accent-gold); }
+        .tier-header.tier-a { color: var(--accent-silver); }
+        .tier-header.tier-b { color: var(--accent-bronze); }
+        .tier-header.tier-c { color: #888; }
+
+        .decline-cell {
+            font-weight: 700;
+        }
+
+        .decline-high { color: #ff4444; }
+        .decline-medium { color: #ff8844; }
+        .decline-low { color: #ffaa00; }
+
+        .opportunity-cards {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .opportunity-tier {
+            margin-bottom: 3rem;
+        }
+
+        .tier-label {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .opportunity-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opportunity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .opportunity-card:hover::before {
+            opacity: 1;
+        }
+
+        .tier-s-card {
+            border: 2px solid var(--accent-gold);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 165, 0, 0.05));
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .tier-s-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .tier-s-card:hover {
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .tier-a-card {
+            border: 2px solid var(--accent-silver);
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.05), rgba(169, 169, 169, 0.05));
+        }
+
+        .tier-aplus-card {
+            border: 2px solid #90EE90;
+            background: linear-gradient(135deg, rgba(144, 238, 144, 0.05), rgba(0, 255, 136, 0.05));
+        }
+
+        .tier-b-card {
+            border: 2px solid var(--accent-bronze);
+            background: linear-gradient(135deg, rgba(205, 127, 50, 0.05), rgba(184, 115, 51, 0.05));
+        }
+
+        .opportunity-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .tier-s-card .opportunity-title {
+            background: linear-gradient(135deg, var(--accent-gold), #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-badge-s { background: var(--accent-gold); color: #000; }
+        .tier-badge-aplus { background: #90EE90; color: #000; }
+        .tier-badge-a { background: var(--accent-silver); color: #000; }
+        .tier-badge-b { background: var(--accent-bronze); color: #000; }
+
+        .opportunity-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .tvl-metric {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .ranked-list {
+            counter-reset: rank;
+        }
+
+        .ranked-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+
+        .ranked-item:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .ranked-item::before {
+            counter-increment: rank;
+            content: counter(rank);
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 3rem;
+        }
+
+        .ranked-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .ranked-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .takeaway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .takeaway-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .takeaway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+        }
+
+        .takeaway-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .takeaway-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .sources {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .stat-highlight {
+            background: var(--bg-card);
+            border-left: 4px solid var(--danger);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            .key-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-to-top" id="scrollToTop"></div>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#header" class="nav-link">Overview</a>
+            <a href="#market" class="nav-link">Market Snapshot</a>
+            <a href="#categories" class="nav-link">Categories</a>
+            <a href="#performance" class="nav-link">Performance</a>
+            <a href="#failures" class="nav-link">Failures</a>
+            <a href="#opportunities" class="nav-link">Opportunities</a>
+            <a href="#matrix" class="nav-link">Matrix</a>
+            <a href="#ranked" class="nav-link">Top 20</a>
+            <a href="#web3-gaps" class="nav-link">Web3 Gaps</a>
+            <a href="#takeaways" class="nav-link">Takeaways</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="header" id="header">
+            <h1>Solana Agentic Token Meta: Deep Research & Gap Analysis</h1>
+            <div class="subtitle">February 7, 2026 | Market Intelligence Report</div>
+            <div class="key-stats">
+                <div class="stat-card">
+                    <div class="stat-value" data-target="3.62">0</div>
+                    <div class="stat-label">Market Cap ($B)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="77">0</div>
+                    <div class="stat-label">Solana Share (%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="88">0</div>
+                    <div class="stat-label">Failure Rate (%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="17">0</div>
+                    <div class="stat-label">Avg Lifespan (days)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="10.86">0</div>
+                    <div class="stat-label">Projected 2026 ($B)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="52.62">0</div>
+                    <div class="stat-label">Projected 2030 ($B)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="52">0</div>
+                    <div class="stat-label">Web3 Categories Mapped</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="44">0</div>
+                    <div class="stat-label">Unagentified</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="market">
+            <h2 class="section-title">Market Snapshot</h2>
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Market Cap Breakdown</h3>
+                    <canvas id="marketCapChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Peak vs Current Market Cap</h3>
+                    <canvas id="peakCurrentChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Agentification Status</h3>
+                    <canvas id="agentificationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Top Unagentified TVL</h3>
+                    <canvas id="tvlChart"></canvas>
+                </div>
+            </div>
+            <div class="stat-highlight">
+                📉 Market Correction: -77% to -93% across all major tokens | 88% token failure rate | 17-day average lifespan
+            </div>
+        </section>
+
+        <section class="section" id="categories">
+            <h2 class="section-title">Category Status Grid</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">AI Agent Launchpads</div>
+                        <span class="badge badge-saturated">Saturated</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Virtuals Protocol ($375M mcap), ai16z/ElizaOS ($450M), Tars AI, Agents.Land, Clawpump<br>
+                        <strong>Verdict:</strong> Done. Crowded. Multiple players.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">AI Trading / DeFAI</div>
+                        <span class="badge badge-oversaturated">Oversaturated</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> AI16Z fund, GMGN, Photon, BONKbot, Bankr<br>
+                        <strong>Verdict:</strong> Most crowded vertical. 88% of failures come from here. AVOID.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">AI Meme Tokens</div>
+                        <span class="badge badge-done">Done</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> GOAT, FARTCOIN, ZEREBRO, BONGO, MELA<br>
+                        <strong>Verdict:</strong> First wave of the meta. All heavily corrected. Played out.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">Prediction Markets + AI</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> GOAT ARENA, Polymarket via Jupiter<br>
+                        <strong>Verdict:</strong> Converted. Jupiter/Polymarket integration done.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">Gaming / GameFi + AI</div>
+                        <span class="badge badge-partial">Partially Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Project 89, Agentia, BLOOM, Pay Day<br>
+                        <strong>Verdict:</strong> Multiple projects exist but none dominant. Still room for a winner.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">NFT + AI</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Zerebro ASCII art, AI-generated dynamic NFTs<br>
+                        <strong>Verdict:</strong> Converted. Zerebro pioneered this.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">Social / Content Creation + AI</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Tokenfed, Zerebro, ElizaOS clients<br>
+                        <strong>Verdict:</strong> Converted. Most agents just "tweet" though. Low quality.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">DeFi Protocol Integration</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Jupiter, Raydium, Meteora, Kamino, Jupiter Lend ($1.65B TVL)<br>
+                        <strong>Verdict:</strong> Major DeFi protocols are agent-integrated.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">Infrastructure / Frameworks</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> ElizaOS, Solana Agent Kit (60+ actions), GOAT Toolkit, Rig<br>
+                        <strong>Verdict:</strong> Framework layer is built. Multiple options exist.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">Data Oracles + AI</div>
+                        <span class="badge badge-converted">Converted</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> Pyth (380+ feeds, 95% of Solana DeFi TVL), Render, CUBE3<br>
+                        <strong>Verdict:</strong> Infrastructure exists.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">AI DAOs / Autonomous Companies</div>
+                        <span class="badge badge-early">Early</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> AI16Z as first decentralized AI venture fund<br>
+                        <strong>Verdict:</strong> Concept proven. ai16z leads. Still early.
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="toggleCard(this)">
+                    <div class="category-header">
+                        <div class="category-name">DePIN + AI</div>
+                        <span class="badge badge-early">Early</span>
+                    </div>
+                    <div class="category-details">
+                        <strong>Examples:</strong> IO.NET, Render Network<br>
+                        <strong>Verdict:</strong> Limited adoption. Vertical-specific DePIN agents missing.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="performance">
+            <h2 class="section-title">Token Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0, this)">Token</th>
+                        <th onclick="sortTable(1, this)">Peak</th>
+                        <th onclick="sortTable(2, this)">Current</th>
+                        <th onclick="sortTable(3, this)">Decline %</th>
+                        <th onclick="sortTable(4, this)">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="performanceTable">
+                    <tr>
+                        <td>AI16Z/ELIZAOS</td>
+                        <td>$2.7B</td>
+                        <td>$450M</td>
+                        <td class="decline-cell decline-high">-83%</td>
+                        <td>Rebranded, migrating</td>
+                    </tr>
+                    <tr>
+                        <td>GOAT</td>
+                        <td>$1.37B</td>
+                        <td>$97M</td>
+                        <td class="decline-cell decline-high">-92%</td>
+                        <td>Dead cat territory</td>
+                    </tr>
+                    <tr>
+                        <td>ZEREBRO</td>
+                        <td>$783M</td>
+                        <td>~$78M</td>
+                        <td class="decline-cell decline-high">-90%+</td>
+                        <td>Still building product</td>
+                    </tr>
+                    <tr>
+                        <td>GRIFFAIN</td>
+                        <td>$625M</td>
+                        <td>$43M</td>
+                        <td class="decline-cell decline-high">-93%</td>
+                        <td>Binance listed, declining</td>
+                    </tr>
+                    <tr>
+                        <td>HEU (Heurist)</td>
+                        <td>$460M</td>
+                        <td>$105M</td>
+                        <td class="decline-cell decline-medium">-77%</td>
+                        <td>Recovery attempt</td>
+                    </tr>
+                    <tr>
+                        <td>SNAI (SwarmNode)</td>
+                        <td>$130M</td>
+                        <td>$13M</td>
+                        <td class="decline-cell decline-high">-90%</td>
+                        <td>+230% weekly bounce</td>
+                    </tr>
+                    <tr>
+                        <td>SEND</td>
+                        <td>-</td>
+                        <td>$89.7M</td>
+                        <td class="decline-cell">Stable</td>
+                        <td>Ecosystem play</td>
+                    </tr>
+                    <tr>
+                        <td>FXN</td>
+                        <td>-</td>
+                        <td>$66.6M</td>
+                        <td class="decline-cell">Stable</td>
+                        <td>Resource sharing</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section" id="failures">
+            <h2 class="section-title">Failed Projects</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Decline</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FAI</td>
+                        <td class="decline-cell decline-high">-92.31%</td>
+                        <td>No utility</td>
+                    </tr>
+                    <tr>
+                        <td>AIXBT</td>
+                        <td class="decline-cell decline-high">-83.74%</td>
+                        <td>Overhyped</td>
+                    </tr>
+                    <tr>
+                        <td>POLY</td>
+                        <td class="decline-cell decline-high">-98.63%</td>
+                        <td>Dead</td>
+                    </tr>
+                    <tr>
+                        <td>NFTXBT</td>
+                        <td class="decline-cell decline-high">-99.13%</td>
+                        <td>Dead</td>
+                    </tr>
+                    <tr>
+                        <td>Solidus AI Tech (AITECH)</td>
+                        <td class="decline-cell decline-high">Delisted</td>
+                        <td>Removed from Toobit Aug 2025</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Why AI Agent Tokens Fail</h3>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <div class="takeaway-number">1</div>
+                        <div class="takeaway-text">No real utility - just hype tokens</div>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-number">2</div>
+                        <div class="takeaway-text">No sustainable revenue models</div>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-number">3</div>
+                        <div class="takeaway-text">Agents can't consistently generate value</div>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-number">4</div>
+                        <div class="takeaway-text">Over-promising without delivering</div>
+                    </div>
+                    <div class="takeaway-card">
+                        <div class="takeaway-number">5</div>
+                        <div class="takeaway-text">Tokenization without clear utility</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="opportunities">
+            <h2 class="section-title">UNTOUCHED OPPORTUNITIES</h2>
+
+            <div class="opportunity-tier">
+                <div class="tier-label">
+                    <span style="color: var(--accent-gold);">⭐ TIER S: Critical Missing Primitives</span>
+                </div>
+                <div class="opportunity-cards">
+                    <div class="opportunity-card tier-s-card">
+                        <span class="tier-badge tier-badge-s">TIER S</span>
+                        <div class="opportunity-title">1. KYA (Know Your Agent) Identity Layer</div>
+                        <div class="opportunity-description">
+                            Non-human identities outnumber human employees 96-to-1 yet remain "unbanked ghosts". "Trustless Agents" standard went live Jan 29, 2026 but NO dominant Solana token. Agents need cryptographic credentials to access merchant networks. Called the "critical missing primitive" blocking agent commerce scaling. ZERO tokens addressing this on Solana.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-s-card">
+                        <span class="tier-badge tier-badge-s">TIER S</span>
+                        <div class="opportunity-title">2. Agent-to-Agent Commerce / Payment Rails</div>
+                        <div class="opportunity-description">
+                            Multi-agent swarms exist but inter-agent payment is unsolved. Revenue attribution between chained models is broken. Micropayment systems for model-to-model collaboration don't exist. NO Solana token for agent-to-agent settlement.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-s-card">
+                        <span class="tier-badge tier-badge-s">TIER S</span>
+                        <div class="opportunity-title">3. Agent Performance Insurance / Risk Mitigation</div>
+                        <div class="opportunity-description">
+                            Agents manage millions in capital but have ZERO accountability mechanisms. No insurance products for agent losses/failures. Parametric insurance for agent decisions is a massive gap. COMPLETELY UNTOUCHED.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-s-card">
+                        <span class="tier-badge tier-badge-s">TIER S</span>
+                        <div class="opportunity-title">4. AI Agent Discovery & Verification Layer</div>
+                        <div class="opportunity-description">
+                            No unified discovery index for agent services on Solana. No capability benchmarking or verification mechanisms. No trust-gated middleware connecting validation with payments. ZERO dedicated tokens.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opportunity-tier">
+                <div class="tier-label">
+                    <span style="color: #90EE90;">💰 TIER A+: Massive DeFi Verticals</span>
+                </div>
+                <div class="opportunity-cards">
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">5. Liquid Staking Agent</div>
+                        <span class="tvl-metric">$66.86B TVL</span>
+                        <div class="opportunity-description">
+                            Lido: $38B+ TVL, 60% market share. Jito: $2.6B TVL on Solana, 95% validator stake. Marinade Finance: Leading Solana liquid staking. No autonomous agent that manages staking positions, selects validators, or optimizes yield across LST providers. Agent that auto-rebalances between Jito/Marinade/mSOL based on real-time APY, slashing risk, and MEV rewards.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">6. Restaking Agent</div>
+                        <span class="tvl-metric">$18-25B TVL</span>
+                        <div class="opportunity-description">
+                            EigenLayer: 85%+ restaking market share. Solayer: Solana-native restaking. No autonomous agent managing restaking portfolios, AVS selection, or reward optimization. Agent that curates AVS allocations, manages restaking risk, auto-compounds rewards.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">7. LP Management Agent</div>
+                        <span class="tvl-metric">$5.23B TVL</span>
+                        <div class="opportunity-description">
+                            Uniswap: $5.23B TVL, 35.9% DEX market share, V4 with hooks. Meteora (Solana): Dynamic liquidity. LP management is still largely manual. No autonomous agent for LP position management. Agent that actively manages concentrated liquidity positions (rebalancing ranges, collecting fees, hedging IL).
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">8. Cross-Chain Bridge Agent</div>
+                        <span class="tvl-metric">$90B+ Movement</span>
+                        <div class="opportunity-description">
+                            LayerZero: 128 networks, 1.5M messages/month, $50B+ transfer volume. Wormhole (Solana-native): Major Solana bridge. No autonomous agent that routes cross-chain transfers optimally, manages bridge risk, or arbitrages cross-chain price discrepancies. Agent that finds optimal bridging paths, manages slippage, and executes cross-chain arbitrage.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">9. MEV Agent</div>
+                        <span class="tvl-metric">$142.8M+ Annual</span>
+                        <div class="opportunity-description">
+                            Jito (Solana): 95% validator stake, 60%+ auction adoption. Flashbots (Ethereum): BuilderNet decentralization. MEV searchers are bots, not autonomous agent tokens. No governance token for MEV strategy management. Agent that manages MEV extraction strategies, backrun optimization, or MEV redistribution to users.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-aplus-card">
+                        <span class="tier-badge tier-badge-aplus">TIER A+</span>
+                        <div class="opportunity-title">10. Options / Structured Products Agent</div>
+                        <span class="tvl-metric">10x YoY Growth</span>
+                        <div class="opportunity-description">
+                            Lyra/Derive: 70%+ DeFi options market share, $100M+ TVL. Friktion: Was largest DOV on Solana (shut down). On-chain options surged 10x YoY but zero autonomous options agents exist. Friktion's closure left a vacuum — no agentic structured products on Solana. Agent that writes covered calls, manages delta-neutral positions, or runs options market-making.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opportunity-tier">
+                <div class="tier-label">
+                    <span style="color: var(--accent-silver);">🥈 TIER A: Untouched Industry Verticals</span>
+                </div>
+                <div class="opportunity-cards">
+                    <div class="opportunity-card tier-a-card">
+                        <span class="tier-badge tier-badge-a">TIER A</span>
+                        <div class="opportunity-title">11. Healthcare AI Agents</div>
+                        <span class="tvl-metric">$4.5T TAM</span>
+                        <div class="opportunity-description">
+                            Patient data sovereignty + AI diagnostic agents. Drug discovery coordination. Decentralized pharmaceutical research networks. Massive TAM ($4.5T US healthcare), regulatory complexity = moat. NO Solana healthcare AI agent tokens.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-a-card">
+                        <span class="tier-badge tier-badge-a">TIER A</span>
+                        <div class="opportunity-title">12. Stablecoin Management Agent</div>
+                        <span class="tvl-metric">$150B+ Market</span>
+                        <div class="opportunity-description">
+                            USDT (Tether): $5.2B profit in 2025, 65.6% market share. USDC (Circle): $740M Q3 revenue, 26.3% share. USDS (Sky): $9.8B market cap, 85% growth in 2025. No AI-managed stablecoin. No agent that autonomously maintains a peg, manages reserves, or optimizes yield on stablecoin holdings.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-a-card">
+                        <span class="tier-badge tier-badge-a">TIER A</span>
+                        <div class="opportunity-title">13. Legal AI Agents</div>
+                        <span class="tvl-metric">$350B Market</span>
+                        <div class="opportunity-description">
+                            Contract analysis, legal discovery automation. Compliance monitoring agents. $350B market, regulatory moat protects first mover. ZERO tokens.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-a-card">
+                        <span class="tier-badge tier-badge-a">TIER A</span>
+                        <div class="opportunity-title">14. Data Attribution Layer</div>
+                        <div class="opportunity-description">
+                            AI agents extract from ad-supported sites without paying. Real-time, usage-based compensation for data creators. Blockchain nanopayments for content attribution. Theoretical only, NO working token.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-a-card">
+                        <span class="tier-badge tier-badge-a">TIER A</span>
+                        <div class="opportunity-title">15. Intent Solver Agent</div>
+                        <span class="tvl-metric">$10B+ Monthly</span>
+                        <div class="opportunity-description">
+                            CoW Swap: $10B+ monthly volume, MEV-free batch auctions. UniswapX, Across (ERC-7683): Standards emerging. 2026 predicted as breakout year for intents, but no agentic intent-solver exists. Agent that acts as an autonomous solver, optimizing cross-chain intent resolution.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opportunity-tier">
+                <div class="tier-label">
+                    <span style="color: var(--accent-bronze);">🥉 TIER B+: Proven Web3 Gaps</span>
+                </div>
+                <div class="opportunity-cards">
+                    <div class="opportunity-card tier-b-card">
+                        <span class="tier-badge tier-badge-b">TIER B+</span>
+                        <div class="opportunity-title">16. DeFi Insurance Agent</div>
+                        <span class="tvl-metric">$167-288M TVL</span>
+                        <div class="opportunity-description">
+                            Nexus Mutual: Leading DeFi insurance, $18M+ claims paid. Etherisc: Parametric insurance platform. Insurance underwriting is entirely non-agentic despite massive TVL. Agent that autonomously underwrites DeFi risk, sets premiums, and processes claims.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-b-card">
+                        <span class="tier-badge tier-badge-b">TIER B+</span>
+                        <div class="opportunity-title">17. Real Estate AI Agents</div>
+                        <div class="opportunity-description">
+                            Property valuation, market analysis. Automated deal sourcing and due diligence. Rental management automation. COMPLETELY UNTOUCHED.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-b-card">
+                        <span class="tier-badge tier-badge-b">TIER B+</span>
+                        <div class="opportunity-title">18. Social Protocol Agent</div>
+                        <span class="tvl-metric">1.5M+ Users</span>
+                        <div class="opportunity-description">
+                            Farcaster: 1M DAU, $1.2B TVL ecosystem. Lens Protocol: 500K users, NFT-based social graph. Social platforms are user-driven. Current AI agents just "tweet" — no agent that curates content, manages community engagement, or monetizes social graphs autonomously.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-b-card">
+                        <span class="tier-badge tier-badge-b">TIER B+</span>
+                        <div class="opportunity-title">19. Advertising / Attention Agent</div>
+                        <span class="tvl-metric">100M Users</span>
+                        <div class="opportunity-description">
+                            Basic Attention Token (BAT) / Brave: 100M+ monthly users, 1M+ verified creators. Largest consumer crypto ecosystem with ZERO agent integration. BAT is utility token, not agentic. Agent that optimizes ad spend, manages creator payouts, or curates attention allocation.
+                        </div>
+                    </div>
+                    <div class="opportunity-card tier-b-card">
+                        <span class="tier-badge tier-badge-b">TIER B+</span>
+                        <div class="opportunity-title">20. CDP / Liquidation Protection Agent</div>
+                        <span class="tvl-metric">$6B MakerDAO</span>
+                        <div class="opportunity-description">
+                            MakerDAO: $6B TVL, pioneered CDP model. Liquity (LUSD): DAO treasury standard. No autonomous agent managing CDP health ratios, collateral rebalancing, or liquidation protection. Agent that monitors CDP health, auto-adds collateral before liquidation, optimizes borrow rates.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="matrix">
+            <h2 class="section-title">Opportunity Matrix (52 Categories)</h2>
+            <input type="text" class="search-filter" id="matrixSearch" placeholder="Search categories...">
+            <div style="overflow-x: auto;">
+                <table class="matrix-table" id="matrixTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Category</th>
+                            <th>TVL/Scale</th>
+                            <th>On Solana?</th>
+                            <th>Agentified?</th>
+                            <th>Potential</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="tier-header"><td colspan="6">ALREADY CONVERTED (AVOID)</td></tr>
+                        <tr><td>1</td><td>AI Agent Launchpads</td><td>$375-450M mcap</td><td class="yes">Yes</td><td class="yes">SATURATED</td><td class="low">Low</td></tr>
+                        <tr><td>2</td><td>AI Trading / DeFAI</td><td>Multiple</td><td class="yes">Yes</td><td class="yes">OVERSATURATED</td><td class="very-low">Very Low</td></tr>
+                        <tr><td>3</td><td>AI Meme Tokens</td><td>$97M-$1.37B peak</td><td class="yes">Yes</td><td class="yes">DONE</td><td class="low">Low</td></tr>
+                        <tr><td>4</td><td>Prediction Markets + AI</td><td>Jupiter integrated</td><td class="yes">Yes</td><td class="yes">CONVERTED</td><td class="low">Low</td></tr>
+                        <tr><td>5</td><td>NFT + AI</td><td>Various</td><td class="yes">Yes</td><td class="yes">CONVERTED</td><td class="low">Low</td></tr>
+                        <tr><td>6</td><td>Social AI (Tweeting)</td><td>Various</td><td class="yes">Yes</td><td class="partial">CONVERTED (Weak)</td><td class="low">Low</td></tr>
+                        <tr><td>7</td><td>DeFi Protocol Integration</td><td>$1.65B+</td><td class="yes">Yes</td><td class="yes">CONVERTED</td><td class="low">Low</td></tr>
+                        <tr><td>8</td><td>Agent Frameworks</td><td>Multiple</td><td class="yes">Yes</td><td class="yes">CONVERTED</td><td class="low">Low</td></tr>
+                        <tr><td>9</td><td>Data Oracles Integration</td><td>$35B+ TVS</td><td class="yes">Yes</td><td class="yes">CONVERTED</td><td class="low">Low</td></tr>
+                        <tr class="tier-header tier-early"><td colspan="6">EARLY / PARTIAL</td></tr>
+                        <tr><td>10</td><td>Gaming / GameFi + AI</td><td>$32.6B market</td><td class="partial">Partial</td><td class="partial">PARTIAL</td><td class="medium">Medium</td></tr>
+                        <tr><td>11</td><td>AI DAOs</td><td>ai16z $450M</td><td class="yes">Yes</td><td class="partial">EARLY</td><td class="medium">Medium</td></tr>
+                        <tr><td>12</td><td>DePIN + AI</td><td>io.net, Render</td><td class="partial">Partial</td><td class="partial">EARLY</td><td class="medium">Medium</td></tr>
+                        <tr><td>13</td><td>Yield Aggregators</td><td>$1B+ TVL</td><td class="partial">Partial</td><td class="partial">PARTIAL (Voltr)</td><td class="medium">Medium</td></tr>
+                        <tr><td>14</td><td>Perp DEX Agents</td><td>$844M rev</td><td class="partial">Partial</td><td class="partial">PARTIAL (tools)</td><td class="medium">Medium</td></tr>
+                        <tr><td>15</td><td>GambleFi AI</td><td>Emerging</td><td class="partial">Emerging</td><td class="partial">EMERGING</td><td class="medium-high">Medium-High</td></tr>
+                        <tr class="tier-header tier-s"><td colspan="6">TIER S: CRITICAL MISSING PRIMITIVES</td></tr>
+                        <tr><td>16</td><td>KYA Identity Layer</td><td>96:1 ratio</td><td class="no">NO</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr><td>17</td><td>Agent-to-Agent Payments</td><td>Needed for swarms</td><td class="no">NO</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr><td>18</td><td>Agent Performance Insurance</td><td>$0 coverage</td><td class="no">NO</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr><td>19</td><td>Agent Discovery & Verification</td><td>No index exists</td><td class="no">NO</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr class="tier-header tier-a"><td colspan="6">TIER A: MASSIVE WEB3 VERTICALS, ZERO AGENTS</td></tr>
+                        <tr><td>20</td><td>Liquid Staking Agent</td><td>$66.86B TVL</td><td class="yes">YES (Jito)</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr><td>21</td><td>Restaking Agent</td><td>$18-25B TVL</td><td class="yes">YES (Solayer)</td><td class="no">NO</td><td class="very-high">VERY HIGH</td></tr>
+                        <tr><td>22</td><td>Cross-Chain Bridge Agent</td><td>$90B+ movement</td><td class="yes">YES (Wormhole)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>23</td><td>Stablecoin Management Agent</td><td>$150B+ market</td><td class="yes">YES</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>24</td><td>Options Protocol Agent</td><td>10x YoY growth</td><td class="no">NO (Solana)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>25</td><td>MEV Agent</td><td>$142.8M annual</td><td class="yes">YES (Jito)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>26</td><td>LP Management Agent</td><td>$5.23B Uniswap</td><td class="yes">YES (Meteora)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>27</td><td>DeFi Insurance Agent</td><td>$167-288M TVL</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>28</td><td>CDP / Liquidation Agent</td><td>$6B MakerDAO</td><td class="partial">Partial</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>29</td><td>Intent Solver Agent</td><td>$10B+ monthly</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>30</td><td>Structured Products Agent</td><td>DOV market</td><td class="yes">YES (Friktion dead)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr class="tier-header tier-a"><td colspan="6">TIER A: UNTOUCHED INDUSTRY VERTICALS</td></tr>
+                        <tr><td>31</td><td>Healthcare AI Agents</td><td>$4.5T TAM</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>32</td><td>Legal AI Agents</td><td>$350B market</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>33</td><td>Supply Chain AI Agents</td><td>$15T+ market</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>34</td><td>Real Estate AI Agents</td><td>Parcl exists</td><td class="yes">YES (Parcl)</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>35</td><td>Data Attribution Layer</td><td>Billions extracted</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr><td>36</td><td>Vertical Agent Platforms</td><td>Gap in market</td><td class="no">NO</td><td class="no">NO</td><td class="high">HIGH</td></tr>
+                        <tr class="tier-header tier-b"><td colspan="6">TIER B: PROVEN WEB3 + ZERO AGENTS</td></tr>
+                        <tr><td>37</td><td>Decentralized Storage Agent</td><td>$4.2B Filecoin</td><td class="no">NO</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>38</td><td>GPU Compute Agent</td><td>$9B→$100B</td><td class="partial">Partial</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>39</td><td>Social Protocol Agent</td><td>1.5M+ users</td><td class="no">NO</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>40</td><td>Advertising Agent (BAT)</td><td>100M users</td><td class="no">NO</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>41</td><td>Domain Name Agent (SNS)</td><td>5M+ domains</td><td class="yes">YES (SNS)</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>42</td><td>Oracle Curation Agent</td><td>$35B+ TVS</td><td class="yes">YES (Pyth)</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>43</td><td>Education AI Agents</td><td>Massive TAM</td><td class="no">NO</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>44</td><td>HR/Recruiting AI Agents</td><td>Braintrust model</td><td class="no">NO</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr><td>45</td><td>Cybersecurity AI Agents</td><td>CUBE3 exists</td><td class="partial">Partial</td><td class="no">NO</td><td class="medium-high">MEDIUM-HIGH</td></tr>
+                        <tr class="tier-header tier-c"><td colspan="6">TIER C: NICHE BUT VIABLE</td></tr>
+                        <tr><td>46</td><td>Privacy Agent</td><td>Zcash 700% surge</td><td class="no">NO</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>47</td><td>Fan Token Agent</td><td>Chiliz ecosystem</td><td class="no">NO</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>48</td><td>Carbon/ESG Agent</td><td>$702M KlimaDAO</td><td class="no">NO</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>49</td><td>Ticketing Agent</td><td>GET Protocol</td><td class="no">NO</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>50</td><td>Freelancing Agent</td><td>No Solana equiv</td><td class="no">NO</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>51</td><td>Fitness/M2E Agent</td><td>STEPN on Solana</td><td class="yes">YES</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                        <tr><td>52</td><td>Copy Trading Agent</td><td>Tools exist</td><td class="partial">Partial</td><td class="no">NO</td><td class="medium">MEDIUM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="ranked">
+            <h2 class="section-title">Top 20 Ranked Opportunities</h2>
+            <div class="ranked-list">
+                <div style="margin-bottom: 2rem; padding: 1rem; background: rgba(255,215,0,0.1); border-left: 4px solid var(--accent-gold); border-radius: 8px;">
+                    <strong style="color: var(--accent-gold);">TIER S: Critical Infrastructure Primitives</strong>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-s">TIER S</span> KYA Identity Layer</h3>
+                        <p>The missing key. 96:1 non-human identity ratio. Standard just went live.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-s">TIER S</span> Agent-to-Agent Payment Rails</h3>
+                        <p>Swarms can't pay each other. Revenue attribution broken.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-s">TIER S</span> Agent Performance Insurance</h3>
+                        <p>Billions managed, zero coverage products.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-s">TIER S</span> Agent Discovery & Verification</h3>
+                        <p>No index, no benchmarks, no trust layer.</p>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0 2rem; padding: 1rem; background: rgba(144,238,144,0.1); border-left: 4px solid #90EE90; border-radius: 8px;">
+                    <strong style="color: #90EE90;">TIER A+: Massive DeFi Verticals</strong>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> Liquid Staking Agent</h3>
+                        <p>$66.86B TVL with zero autonomous management. Jito/Marinade optimization.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> Restaking Agent</h3>
+                        <p>$18-25B TVL. AVS selection + reward optimization is perfect agent use case.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> LP Management Agent</h3>
+                        <p>Active concentrated liquidity management. Solana's Meteora DLMM is ideal.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> Cross-Chain Bridge Agent</h3>
+                        <p>$90B+ cross-chain movement. Route optimization + risk management.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> MEV Agent</h3>
+                        <p>$142.8M+ annual Jito value. Autonomous MEV strategy management.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-aplus">TIER A+</span> Options / Structured Products Agent</h3>
+                        <p>Friktion's death left a vacuum on Solana. 10x options growth.</p>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0 2rem; padding: 1rem; background: rgba(192,192,192,0.1); border-left: 4px solid var(--accent-silver); border-radius: 8px;">
+                    <strong style="color: var(--accent-silver);">TIER A: Industry Verticals</strong>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-a">TIER A</span> Healthcare AI Agents</h3>
+                        <p>$4.5T TAM. Regulatory moat. DeSci alignment.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-a">TIER A</span> Stablecoin Management Agent</h3>
+                        <p>$150B+ market. Reserve optimization + yield management.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-a">TIER A</span> Legal AI Agents</h3>
+                        <p>$350B market. Contract analysis proven in Web2.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-a">TIER A</span> Data Attribution Layer</h3>
+                        <p>Content creators getting nothing. Regulatory tailwinds.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-a">TIER A</span> Intent Solver Agent</h3>
+                        <p>2026 is the year of intents. CoW Swap model + agent autonomy.</p>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0 2rem; padding: 1rem; background: rgba(205,127,50,0.1); border-left: 4px solid var(--accent-bronze); border-radius: 8px;">
+                    <strong style="color: var(--accent-bronze);">TIER B+: Proven Web3 Gaps</strong>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-b">TIER B+</span> DeFi Insurance Agent</h3>
+                        <p>Nexus Mutual model + agent underwriting = massive opportunity.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-b">TIER B+</span> Real Estate AI Agents</h3>
+                        <p>Parcl on Solana but zero agent integration.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-b">TIER B+</span> Social Protocol Agent</h3>
+                        <p>Farcaster 1M DAU. Beyond "tweeting" to full social management.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-b">TIER B+</span> Advertising / Attention Agent</h3>
+                        <p>BAT/Brave 100M users. Zero agentic presence.</p>
+                    </div>
+                </div>
+                <div class="ranked-item">
+                    <div class="ranked-content">
+                        <h3><span class="tier-badge tier-badge-b">TIER B+</span> CDP / Liquidation Protection Agent</h3>
+                        <p>$6B+ MakerDAO. Auto-manage health ratios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="web3-gaps">
+            <h2 class="section-title">Proven Web3 Products NOT Yet Agentified</h2>
+            <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;background:linear-gradient(135deg,rgba(255,68,68,0.1),rgba(123,97,255,0.1));border:1px solid #ff4444;border-radius:16px;padding:2rem;margin-bottom:2rem;">
+                <div style="text-align:center"><div style="font-size:1.8rem;font-weight:800;color:#ff4444">52</div><div style="font-size:0.9rem;color:#9aa0a6">Categories Mapped</div></div>
+                <div style="text-align:center"><div style="font-size:1.8rem;font-weight:800;color:#ff4444">~8</div><div style="font-size:0.9rem;color:#9aa0a6">Agentified</div></div>
+                <div style="text-align:center"><div style="font-size:1.8rem;font-weight:800;color:#ff4444">44</div><div style="font-size:0.9rem;color:#9aa0a6">Untouched</div></div>
+                <div style="text-align:center"><div style="font-size:1.8rem;font-weight:800;color:#ff4444">$200B+</div><div style="font-size:0.9rem;color:#9aa0a6">TVL Unagentified</div></div>
+            </div>
+            <h3 style="font-size:1.3rem;color:#00d4ff;margin:2rem 0 1rem;text-transform:uppercase;letter-spacing:1px">DeFi Core (NOT Agentified)</h3>
+            <div class="category-grid">
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Liquid Staking</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$66.86B TVL</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Lido $38B, Jito $2.6B. Zero autonomous validator selection or yield optimization agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Restaking</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$18-25B TVL</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">EigenLayer, Solayer. No AVS selection or reward optimization agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Options Protocols</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">10x YoY Growth</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Lyra/Derive 70%+ share. Zero autonomous options agents exist.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">CDPs / Stablecoins</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$6B+ MakerDAO</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">No CDP health ratio management or liquidation protection agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">AMM / LP Management</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$5.23B Uniswap TVL</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Concentrated liquidity needs constant rebalancing. Meteora DLMM has zero agentic layer.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Intent Protocols</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$10B+ Monthly</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">CoW Swap, UniswapX. 2026 breakout year. Zero agentic intent solvers.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Structured Products</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">Friktion Dead</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Friktion shutdown left Solana vacuum. Zero agentic structured products.</div></div>
+                <div class="category-card" style="border-left:3px solid #ffaa00"><div class="category-header"><div class="category-name">Perpetual DEXs</div><span class="badge badge-partial">PARTIAL</span></div><div style="color:#00d4ff;font-size:0.9rem">$844M Revenue</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Trading tools exist but no tokenized autonomous agent protocols.</div></div>
+                <div class="category-card" style="border-left:3px solid #ffaa00"><div class="category-header"><div class="category-name">Yield Aggregators</div><span class="badge badge-partial">PARTIAL</span></div><div style="color:#00d4ff;font-size:0.9rem">$1B+ TVL</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Voltr on Solana has automation but not tokenized as agent.</div></div>
+            </div>
+            <h3 style="font-size:1.3rem;color:#00d4ff;margin:2rem 0 1rem;text-transform:uppercase;letter-spacing:1px">Cross-Chain & Payments (NOT Agentified)</h3>
+            <div class="category-grid">
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Cross-Chain Bridges</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$90B+ Movement</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">LayerZero, Wormhole. No autonomous route optimization agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Stablecoin Ecosystem</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$150B+ Market</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">USDT, USDC, DAI. No AI-managed stablecoin or yield optimizer.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Payment Rails</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">Google AP2 Emerging</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Zero Solana-native agent payment settlement protocol.</div></div>
+            </div>
+            <h3 style="font-size:1.3rem;color:#00d4ff;margin:2rem 0 1rem;text-transform:uppercase;letter-spacing:1px">Data, Storage & Infrastructure (NOT Agentified)</h3>
+            <div class="category-grid">
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Oracle Networks</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$35B+ TVS</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Chainlink, Pyth. No oracle curation or validation agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Decentralized Storage</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$4.2B Filecoin</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Filecoin, Arweave. No storage deal optimization agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">GPU Compute</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$9B→$100B</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Render, io.net, Akash. No compute allocation agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">DePIN Wireless</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">450K Helium Subs</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Helium, AT&T partnership. No coverage optimization agents.</div></div>
+            </div>
+            <h3 style="font-size:1.3rem;color:#00d4ff;margin:2rem 0 1rem;text-transform:uppercase;letter-spacing:1px">Identity, Social & Consumer (NOT Agentified)</h3>
+            <div class="category-grid">
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Domain Names (SNS)</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">5M+ Domains</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">ENS, SNS. No domain portfolio management agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Decentralized Social</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">1.5M+ Users</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Farcaster, Lens. No content curation or social management agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Advertising (BAT)</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">100M Users</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Brave 100M users. Zero agentic presence in attention economy.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">MEV Infrastructure</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$142.8M Annual</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Jito 95% stake. No tokenized MEV strategy agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">DeFi Insurance</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">$167-288M TVL</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Nexus Mutual. No underwriting or claims agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Privacy Protocols</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">Zcash 700% Surge</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Tornado Cash, Railgun. No privacy-as-a-service agents.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">GambleFi</div><span class="badge badge-emerging">EMERGING</span></div><div style="color:#00d4ff;font-size:0.9rem">Billy Bets, Agent TED</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Earliest stage. Small market caps. First mover available.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Fitness / M2E</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">STEPN on Solana</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">STEPN has zero AI agent integration.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Freelancing</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">No Solana Equivalent</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">Braintrust on Ethereum only. Zero on Solana.</div></div>
+                <div class="category-card" style="border-left:3px solid #ff4444"><div class="category-header"><div class="category-name">Ticketing</div><span class="badge badge-saturated">NO AGENT</span></div><div style="color:#00d4ff;font-size:0.9rem">GET Protocol</div><div style="color:#9aa0a6;margin-top:0.5rem;font-size:0.9rem">No AI agent for dynamic pricing or fraud detection.</div></div>
+            </div>
+        </section>
+
+        <section class="section" id="takeaways">
+            <h2 class="section-title">Key Takeaways</h2>
+            <div class="takeaway-grid">
+                <div class="takeaway-card">
+                    <div class="takeaway-number">1</div>
+                    <div class="takeaway-text">Only 3-5% of Web3 is agentified. The original "agentic meta" barely scratched the surface.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">2</div>
+                    <div class="takeaway-text">$200B+ in DeFi TVL has ZERO autonomous agent tokens managing it.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">3</div>
+                    <div class="takeaway-text">The DeFi infrastructure layer is the biggest alpha. First agent that manages $66B in liquid staking or $90B in cross-chain bridges captures real value.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">4</div>
+                    <div class="takeaway-text">Friktion's death created a Solana vacuum. Structured products protocol shut down = zero competition.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">5</div>
+                    <div class="takeaway-text">Intent-based protocols + agents = 2026 narrative. CoW Swap + autonomous solvers is the next evolution.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">6</div>
+                    <div class="takeaway-text">52 categories mapped, only ~8 have any agent presence. That means 44 proven Web3 verticals are waiting.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">7</div>
+                    <div class="takeaway-text">The infrastructure primitives (identity, payments, insurance, discovery) are STILL #1. Everything else depends on these being solved first.</div>
+                </div>
+                <div class="takeaway-card">
+                    <div class="takeaway-number">8</div>
+                    <div class="takeaway-text">Consumer Web3 is completely unagentified. 100M Brave users, 1M Farcaster DAU, 450K Helium subscribers — all without agent tokens.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div>Research compiled and expanded February 7, 2026</div>
+        <div class="sources">
+            Sources: CoinMarketCap, CoinGecko, DexScreener, DefiLlama, The Defiant, Decrypt, a16zcrypto, Ledger, Solana.com, BeInCrypto, Nasdaq, Messari, Nansen, The Block, LayerZero, Jito, and 60+ additional sources.
+        </div>
+    </footer>
+
+    <script>
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        const marketCapCtx = document.getElementById('marketCapChart').getContext('2d');
+        new Chart(marketCapCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['AI16Z', 'GOAT', 'ZEREBRO', 'GRIFFAIN', 'HEU', 'SNAI', 'SEND', 'FXN', 'Others'],
+                datasets: [{
+                    data: [450, 97, 78, 43, 105, 13, 89.7, 66.6, 2680],
+                    backgroundColor: [
+                        '#00d4ff',
+                        '#7b61ff',
+                        '#ff00ff',
+                        '#00ff88',
+                        '#ffaa00',
+                        '#ff4444',
+                        '#44ff44',
+                        '#ff8844',
+                        '#666666'
+                    ],
+                    borderColor: '#1a1f35',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: '#e8eaed',
+                            font: { size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': $' + context.parsed + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const peakCurrentCtx = document.getElementById('peakCurrentChart').getContext('2d');
+        new Chart(peakCurrentCtx, {
+            type: 'bar',
+            data: {
+                labels: ['AI16Z', 'GOAT', 'ZEREBRO', 'GRIFFAIN', 'HEU', 'SNAI'],
+                datasets: [
+                    {
+                        label: 'Peak Market Cap',
+                        data: [2700, 1370, 783, 625, 460, 130],
+                        backgroundColor: 'rgba(255, 68, 68, 0.7)',
+                        borderColor: '#ff4444',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Current Market Cap',
+                        data: [450, 97, 78, 43, 105, 13],
+                        backgroundColor: 'rgba(0, 212, 255, 0.7)',
+                        borderColor: '#00d4ff',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#9aa0a6',
+                            callback: function(value) {
+                                return '$' + value + 'M';
+                            }
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#9aa0a6' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#e8eaed' }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': $' + context.parsed.y + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const agentificationCtx = document.getElementById('agentificationChart').getContext('2d');
+        new Chart(agentificationCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Saturated/Converted', 'Early/Partial', 'Zero Agent'],
+                datasets: [{
+                    data: [9, 6, 37],
+                    backgroundColor: ['#ff4444', '#ffaa00', '#00ff88'],
+                    borderColor: '#1a1f35',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#e8eaed',
+                            font: { size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + ' categories';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const tvlCtx = document.getElementById('tvlChart').getContext('2d');
+        new Chart(tvlCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Stablecoins', 'Cross-Chain', 'Liquid Staking', 'Oracle Networks', 'Restaking', 'Perp DEXs', 'LP/AMM', 'CDPs', 'DeFi Insurance', 'MEV'],
+                datasets: [{
+                    label: 'TVL/Revenue ($B)',
+                    data: [150, 90, 66.86, 35, 25, 0.844, 5.23, 6, 0.288, 0.143],
+                    backgroundColor: [
+                        'rgba(255, 215, 0, 0.7)',
+                        'rgba(0, 212, 255, 0.7)',
+                        'rgba(123, 97, 255, 0.7)',
+                        'rgba(0, 255, 136, 0.7)',
+                        'rgba(255, 170, 0, 0.7)',
+                        'rgba(255, 68, 68, 0.7)',
+                        'rgba(144, 238, 144, 0.7)',
+                        'rgba(192, 192, 192, 0.7)',
+                        'rgba(205, 127, 50, 0.7)',
+                        'rgba(255, 105, 180, 0.7)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#9aa0a6',
+                            callback: function(value) {
+                                return '$' + value + 'B';
+                            }
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    y: {
+                        ticks: { color: '#9aa0a6', font: { size: 10 } },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return '$' + context.parsed.x + 'B';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function sortTable(columnIndex, th) {
+            const table = th.closest('table');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const isNumeric = columnIndex === 1 || columnIndex === 2 || columnIndex === 3;
+
+            rows.sort((a, b) => {
+                let aValue = a.cells[columnIndex].textContent.trim();
+                let bValue = b.cells[columnIndex].textContent.trim();
+
+                if (isNumeric) {
+                    aValue = parseFloat(aValue.replace(/[^0-9.-]/g, '')) || 0;
+                    bValue = parseFloat(bValue.replace(/[^0-9.-]/g, '')) || 0;
+                    return bValue - aValue;
+                }
+
+                return aValue.localeCompare(bValue);
+            });
+
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        const matrixSearch = document.getElementById('matrixSearch');
+        matrixSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#matrixTable tbody tr:not(.tier-header)');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        const scrollToTop = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        function animateCounter(element) {
+            const target = parseFloat(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target % 1 === 0 ? target : target.toFixed(2);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = current % 1 === 0 ? Math.floor(current) : current.toFixed(2);
+                }
+            }, 16);
+        }
+
+        document.querySelectorAll('.stat-value[data-target]').forEach(el => {
+            animateCounter(el);
+        });
+    </script>
+</body>
+</html>
